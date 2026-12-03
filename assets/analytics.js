@@ -1,7 +1,7 @@
 /* Marketing attribution is session-scoped. GA4 loads only after opt-in. */
 (() => {
   const config = JSON.parse(document.querySelector('#tapelane-tracking')?.textContent || '{}');
-  const sources = ['devto','hashnode','medium','peerlist','indiehackers','fazier','launchingnext','sideprojectors','alternativeto','pitchwall','producthunt','tinylaunch','reddit','pinterest','direct','google','bing','website','qa'];
+  const sources = ['devto','hashnode','medium','peerlist','indiehackers','fazier','launchingnext','sideprojectors','alternativeto','pitchwall','producthunt','tinylaunch','reddit','pinterest','blogger','direct','google','bing','website','qa'];
   const media = ['referral','social','organic','email','(none)','test'];
   const safe = value => /^[a-z0-9_-]{1,64}$/.test(value || '') ? value : '';
   const read = (storage, key) => { try { return storage.getItem(key); } catch { return null; } };
@@ -18,7 +18,7 @@
     try {
       const host = new URL(document.referrer).hostname.replace(/^www\./,'');
       const referrers = {'dev.to':'devto','medium.com':'medium','peerlist.io':'peerlist','indiehackers.com':'indiehackers','fazier.com':'fazier','launchingnext.com':'launchingnext','sideprojectors.com':'sideprojectors','alternativeto.net':'alternativeto','pitchwall.co':'pitchwall','producthunt.com':'producthunt','tinylaunch.com':'tinylaunch','reddit.com':'reddit','pinterest.com':'pinterest','bing.com':'bing'};
-      const source = host.endsWith('.hashnode.dev') || host === 'hashnode.com' ? 'hashnode' : /^google\.[a-z.]+$/.test(host) ? 'google' : referrers[host];
+      const source = host === 'tapelane-listening-notes.blogspot.com' ? 'blogger' : host.endsWith('.hashnode.dev') || host === 'hashnode.com' ? 'hashnode' : /^google\.[a-z.]+$/.test(host) ? 'google' : referrers[host];
       if (source) attribution = {source,medium:['google','bing'].includes(source)?'organic':'referral',campaign:'organic_launch',content:''};
     } catch {}
   }
